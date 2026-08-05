@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { AppError } from "../shared/errors/AppError";
-import { HTTP_STATUS } from "../shared/constants/httpStatus";
+import { AppError } from "../shared/errors/AppError.js";
+import { HTTP_STATUS } from "../shared/constants/httpStatus.js";
 
 export function errorHandler(
   err: Error,
@@ -8,14 +8,14 @@ export function errorHandler(
   res: Response,
   next: NextFunction
 ) {
+  console.error(err);
+
   if (err instanceof AppError) {
     return res.status(err.statusCode).json({
       success: false,
       message: err.message,
     });
   }
-
-  console.error(err);
 
   return res.status(HTTP_STATUS.INTERNAL_SERVER_ERROR).json({
     success: false,

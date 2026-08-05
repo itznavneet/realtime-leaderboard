@@ -4,8 +4,8 @@ CREATE TYPE "UserRole" AS ENUM ('USER', 'ADMIN');
 -- CreateTable
 CREATE TABLE "User" (
     "id" TEXT NOT NULL,
-    "username" VARCHAR(30) NOT NULL,
-    "email" VARCHAR(255) NOT NULL,
+    "username" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
     "passwordHash" TEXT NOT NULL,
     "avatar" TEXT,
     "role" "UserRole" NOT NULL DEFAULT 'USER',

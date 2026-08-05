@@ -4,6 +4,8 @@ export interface AuthResponse {
     username: string;
     email: string;
     avatar: string | null;
+    role: "USER" | "ADMIN";
   };
+
   token: string;
 }
