@@ -1,5 +1,6 @@
 import { Router } from "express";
 import authRoutes from "../modules/auth";
+import gameRoutes from "../modules/game/index.js";
 const router = Router();
 
 router.get("/", (_, res) => {
@@ -10,12 +11,14 @@ router.get("/", (_, res) => {
 });
 
 router.get("/health", (_, res) => {
-    res.json({
-      success: true,
-      status: "healthy",
-      timestamp: new Date(),
-    });
+  res.json({
+    success: true,
+    status: "healthy",
+    timestamp: new Date(),
   });
+});
 
-  router.use("/v1/auth", authRoutes);
+router.use("/v1/auth", authRoutes);
+router.use("/v1/games", gameRoutes);
+
 export default router;

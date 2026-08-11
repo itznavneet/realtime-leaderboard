@@ -18,6 +18,34 @@ model User {
   passwordHash String
   avatar       String?
   role         UserRole @default(USER)
+
+  scores       Score[]
+
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+}
+
+model Game {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  isActive    Boolean  @default(true)
+
+  scores      Score[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Score {
+  id        String   @id @default(uuid())
+  score     Int
+
+  userId    String
+  gameId    String
+
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game      Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
 }
