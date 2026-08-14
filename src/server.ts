@@ -1,17 +1,22 @@
+import http from "http";
 import app from "./app";
 import { env } from "./config/env";
 import { prisma } from "./config/db";
+import { initializeSocket } from "./socket.js";
 
 async function startServer() {
   try {
     await prisma.$connect();
     console.log("🟢 Prisma Connected");
 
-    app.listen(env.PORT, () => {
-      console.log(`🚀 Server running on port ${env.PORT}`);
+    const httpServer = http.createServer(app);
+    initializeSocket(httpServer);
+
+    httpServer.listen(env.PORT, () => {
+      console.log(`Server running on port ${env.PORT}`);
     });
   } catch (error) {
-    console.error("Database connection failed:", error);
+    console.error("Error starting server:", error);
     process.exit(1);
   }
 }

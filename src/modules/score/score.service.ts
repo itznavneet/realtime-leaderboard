@@ -2,6 +2,7 @@ import { prisma } from "../../config/db.js";
 import { redis } from "../../config/redis.js";
 import { HTTP_STATUS } from "../../shared/constants/httpStatus.js";
 import { AppError } from "../../shared/errors/AppError.js";
+import { getIO } from "../../socket.js";
 import { CreateScoreInput } from "./score.validation.js";
 
 class ScoreService {
@@ -25,7 +26,26 @@ class ScoreService {
     });
 
     const leaderboardKey = `leaderboard:game:${gameId}`;
-    await redis.zadd(leaderboardKey,"GT", score, userId);
+
+    const previousScore = await redis.zscore(leaderboardKey, userId);
+    await redis.zadd(leaderboardKey, "GT", score, userId);
+
+    const currentScore = await redis.zscore(leaderboardKey, userId);
+
+    const leaderboardChanged =
+      previousScore === null || Number(currentScore) > Number(previousScore);
+
+    if (leaderboardChanged) {
+      const rank = await redis.zrevrank(leaderboardKey, userId);
+      getIO()
+        .to(`game:${gameId}`)
+        .emit("leaderboard-updated", {
+          gameId,
+          userId,
+          score: Number(currentScore),
+          rank: rank !== null ? rank + 1 : null,
+        });
+    }
 
     return newScore;
   }
