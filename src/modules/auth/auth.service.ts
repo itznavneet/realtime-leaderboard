@@ -1,6 +1,6 @@
-import { prisma } from "../../config/db";
-import { AppError } from "../../shared/errors/AppError";
-import { HTTP_STATUS } from "../../shared/constants/httpStatus";
+import { prisma } from "../../config/db.js";
+import { AppError } from "../../shared/errors/AppError.js";
+import { HTTP_STATUS } from "../../shared/constants/httpStatus.js";
 import { generateToken } from "../../shared/utils/jwt.js";
 import { comparePassword, hashPassword } from "../../shared/utils/password.js";
 import { AuthResponse } from "./auth.types.js";

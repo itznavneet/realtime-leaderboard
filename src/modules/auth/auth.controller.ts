@@ -1,21 +1,12 @@
-import { prisma } from "../../config/db.js";
-import { AppError } from "../../shared/errors/AppError.js";
-import { HTTP_STATUS } from "../../shared/constants/httpStatus.js";
-import { generateToken } from "../../shared/utils/jwt.js";
-import {
-  comparePassword,
-  hashPassword,
-} from "../../shared/utils/password.js";
+import type {
+  Request,
+  Response,
+  NextFunction,
+} from "express";
 
-import {
-  LoginInput,
-  RegisterInput,
-} from "./auth.validation.js";
-
-import { AuthResponse } from "./auth.types.js";
 import { authService } from "./auth.service.js";
 import { ApiResponse } from "../../shared/response/ApiResponse.js";
-import { NextFunction } from "express";
+import { HTTP_STATUS } from "../../shared/constants/httpStatus.js";
 
 class AuthController {
   async register(req: Request, res: Response, next: NextFunction) {
@@ -26,7 +17,7 @@ class AuthController {
         res,
         HTTP_STATUS.CREATED,
         "User registered successfully",
-        result
+        result,
       );
     } catch (error) {
       next(error);
@@ -41,7 +32,7 @@ class AuthController {
         res,
         HTTP_STATUS.OK,
         "Login successful",
-        result
+        result,
       );
     } catch (error) {
       next(error);
@@ -51,12 +42,7 @@ class AuthController {
   async me(req: Request, res: Response, next: NextFunction) {
     try {
       const result = await authService.me(req.user!.id);
-      return ApiResponse.success(
-        res,
-        HTTP_STATUS.OK,
-        "Current user",
-        result
-      );
+      return ApiResponse.success(res, HTTP_STATUS.OK, "Current user", result);
     } catch (error) {
       next(error);
     }

@@ -1,3 +1,3 @@
-import router from "./auth.routes";
+import router from "./auth.routes.js";
 
 export default router;

@@ -26,7 +26,9 @@ class ScoreController{
 
     async getGameScores(req: Request, res: Response, next: NextFunction){
         try {
-            const scores= await scoreService.getGameScores(req.params.gameId);
+            const gameId= req.params.gameId;
+            if(typeof gameId !== "string") throw new Error("Invalid game id");
+            const scores= await scoreService.getGameScores(gameId);
 
             return ApiResponse.success(res, HTTP_STATUS.OK, "Game scores fetched successfully", scores);
         } catch (error) {
