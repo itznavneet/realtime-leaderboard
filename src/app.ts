@@ -4,10 +4,13 @@ import morgan from "morgan";
 import routes from "./routes";
 import { notFound } from "./middleware/notFound.js";
 import { errorHandler } from "./middleware/errorHandler.js";
+import { env } from "./config/env.js";
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+    origin: env.CLIENT_URL
+}));
 app.use(morgan("dev"));
 app.use(express.json());
 app.use("/api", routes);

@@ -1,12 +1,13 @@
 import { Server } from "socket.io";
 import {Server as HttpServer} from "http";
+import { env } from "./config/env.js";
 
 let io: Server;
 
 export function initializeSocket(httpServer: HttpServer) {
     io = new Server(httpServer, {
         cors: {
-            origin: "*",
+            origin: env.CLIENT_URL,
         },
     });
 

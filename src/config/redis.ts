@@ -1,14 +1,12 @@
 import Redis from "ioredis";
-import { env } from "./env";
+import { env } from "./env.js";
 
-export const redis = new Redis(env.REDIS_URL, {
-    maxRetriesPerRequest: null,
-});
+export const redis = new Redis(env.REDIS_URL);
 
 redis.on("connect", () => {
-    console.log("Connected to Redis");
+  console.log("🟢 Redis Connected");
 });
 
-redis.on("error", (err) => {
-    console.error("Redis error:", err);
+redis.on("error", (error) => {
+  console.error("🔴 Redis Error:", error);
 });

@@ -1,25 +1,32 @@
-import dotenv from "dotenv";
+import "dotenv/config";
+import { z } from "zod";
 
-dotenv.config();
+const envSchema = z.object({
+  PORT: z.coerce.number().default(5000),
 
-const requiredEnv = [
-  "DATABASE_URL",
-  "JWT_SECRET",
-  "REDIS_URL",
-] as const;
+  DATABASE_URL: z.string().min(1),
 
-for (const key of requiredEnv) {
-  if (!process.env[key]) {
-    throw new Error(`Missing environment variable: ${key}`);
-  }
+  REDIS_URL: z
+    .string()
+    .default("redis://localhost:6379"),
+
+  JWT_SECRET: z
+    .string()
+    .min(16),
+    CLIENT_URL: z
+  .string()
+  .default("http://localhost:3000"),
+});
+
+const parsedEnv = envSchema.safeParse(process.env);
+
+if (!parsedEnv.success) {
+  console.error(
+    "❌ Invalid environment variables:",
+    parsedEnv.error.flatten().fieldErrors
+  );
+
+  process.exit(1);
 }
 
-export const env = {
-  PORT: Number(process.env.PORT) || 5000,
-
-  DATABASE_URL: process.env.DATABASE_URL!,
-
-  JWT_SECRET: process.env.JWT_SECRET!,
-
-  REDIS_URL: process.env.REDIS_URL!,
-};
+export const env = parsedEnv.data;
