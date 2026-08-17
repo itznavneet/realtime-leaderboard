@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+# Environment variables
+.env
+
+# Generated Prisma client
+src/generated/prisma/

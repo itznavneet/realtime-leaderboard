@@ -1,8 +1,18 @@
-node_modules/
-dist/
+# dependencies
+**/node_modules/
 
-# Environment variables
-.env
+# builds
+**/dist/
+**/.next/
 
-# Generated Prisma client
-src/generated/prisma/
+# environment
+**/.env
+**/.env.local
+**/.env.*.local
+
+# logs
+**/*.log
+
+# OS
+.DS_Store
+Thumbs.db
