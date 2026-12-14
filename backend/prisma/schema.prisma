@@ -44,8 +44,8 @@ model Score {
   userId    String
   gameId    String
 
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  game      Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade) // Relation to the User model
+  game      Game @relation(fields: [gameId], references: [id], onDelete: Cascade) // Relation to the Game model
 
   createdAt DateTime @default(now())
 }

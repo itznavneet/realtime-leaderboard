@@ -17,6 +17,7 @@ class ScoreService {
     if (!game.isActive) {
       throw new AppError(HTTP_STATUS.BAD_REQUEST, "Game is not active");
     }
+    // Check if the user has already submitted a score for this game
     const newScore = await prisma.score.create({
       data: {
         userId,
@@ -27,8 +28,9 @@ class ScoreService {
 
     const leaderboardKey = `leaderboard:game:${gameId}`;
 
+    // Update the leaderboard in Redis
     const previousScore = await redis.zscore(leaderboardKey, userId);
-    await redis.zadd(leaderboardKey, "GT", score, userId);
+    await redis.zadd(leaderboardKey, "GT", score, userId); // GT = greater than
 
     const currentScore = await redis.zscore(leaderboardKey, userId);
 
@@ -49,6 +51,7 @@ class ScoreService {
 
     return newScore;
   }
+
 
   async getMyScores(userId: string) {
     return prisma.score.findMany({

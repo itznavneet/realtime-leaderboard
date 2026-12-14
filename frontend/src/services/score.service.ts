@@ -10,6 +10,7 @@ interface ScoreResponse {
     createdAt: string;
   };
 }
+
 export async function submitScore(gameId: string, score: number) {
     const response= await api.post<ScoreResponse>(`/scores`, {gameId, score});
     return response.data.data;
