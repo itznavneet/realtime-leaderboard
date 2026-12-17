@@ -29,15 +29,18 @@ class ScoreService {
     const leaderboardKey = `leaderboard:game:${gameId}`;
 
     // Update the leaderboard in Redis
-    const previousScore = await redis.zscore(leaderboardKey, userId);
-    await redis.zadd(leaderboardKey, "GT", score, userId); // GT = greater than
+    // GT keeps the existing best score, and CH returns 1 only when the
+    // sorted-set entry is newly added or its score actually changes.
+    const changed = await redis.zadd(
+      leaderboardKey,
+      "GT",
+      "CH",
+      score,
+      userId,
+    );
 
-    const currentScore = await redis.zscore(leaderboardKey, userId);
-
-    const leaderboardChanged =
-      previousScore === null || Number(currentScore) > Number(previousScore);
-
-    if (leaderboardChanged) {
+    if (changed === 1) {
+      const currentScore = await redis.zscore(leaderboardKey, userId);
       const rank = await redis.zrevrank(leaderboardKey, userId);
       getIO()
         .to(`game:${gameId}`)

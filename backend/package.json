@@ -31,7 +31,11 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "seed:benchmark": "tsx scripts/seed-benchmark.ts",
+    "benchmark:ranking": "tsx scripts/benchmark-ranking.ts",
+    "benchmark:load": "node scripts/load-test.mjs",
+    "benchmark:socket": "node scripts/socket-benchmark.mjs"
   },
   "keywords": [],
   "author": "",

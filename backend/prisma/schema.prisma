@@ -48,4 +48,7 @@ model Score {
   game      Game @relation(fields: [gameId], references: [id], onDelete: Cascade) // Relation to the Game model
 
   createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([gameId, createdAt])
 }
